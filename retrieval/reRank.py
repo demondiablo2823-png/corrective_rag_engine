@@ -1,17 +1,13 @@
-import os
 import cohere
-from dotenv import load_dotenv
 
-load_dotenv()
-
-def ranker(query, docs, top_n=5):
+def ranker(query, docs, top_n=5, api_key: str = ""):
     if not docs:
         return []
-    api_key = (os.getenv("COHERENCE_api") or os.getenv("COHERE_API_KEY") or "").strip()
-    if not api_key:
+    key = (api_key or "").strip()
+    if not key:
         return docs[:top_n]
     try:
-        co = cohere.ClientV2(api_key=api_key)
+        co = cohere.ClientV2(api_key=key)
         results = co.rerank(
             model="rerank-v3.5",
             query=query,

@@ -1,14 +1,12 @@
 from langchain_groq import ChatGroq
 from langchain_core.output_parsers import StrOutputParser
 from config.models import *
-from dotenv import load_dotenv
-import os
 
-load_dotenv()
-
-def get_llm():
-    api = os.getenv("GROQ_API_KEY", "").strip()
-    return ChatGroq(model=groq_model, api_key=api)
+def get_llm(api_key: str = ""):
+    key = (api_key or "").strip()
+    if not key:
+        raise ValueError("Groq API key is required.")
+    return ChatGroq(model=groq_model, api_key=key)
 
 _output_parser = None
 def output_parser():

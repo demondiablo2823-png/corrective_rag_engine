@@ -8,8 +8,13 @@ from retrieval.crag import get_crag
 from retrieval.reRank import ranker
 
 
-async def custom_retriever(query: str) -> list[Document]:
-    queries = await multi_query(query)
+async def custom_retriever(
+    query: str,
+    groq_api_key: str = "",
+    cohere_api_key: str = "",
+    tavily_api_key: str = "",
+) -> list[Document]:
+    queries = await multi_query(query, groq_api_key=groq_api_key)
 
     vs = get_vectorstore()
     tasks = [vs.asimilarity_search(q, k=5) for q in queries]
@@ -27,7 +32,13 @@ async def custom_retriever(query: str) -> list[Document]:
             seen[key] = doc
     unique_docs = list(seen.values())
 
-    graded_docs = await get_crag(query, unique_docs)
+    graded_docs = await get_crag(
+        query,
+        unique_docs,
+        groq_api_key=groq_api_key,
+        cohere_api_key=cohere_api_key,
+        tavily_api_key=tavily_api_key,
+    )
 
     if not graded_docs:
         return unique_docs[:5]

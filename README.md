@@ -1,10 +1,10 @@
-# 🚀 Corrective RAG Engine
+# Corrective RAG Engine
 
 > A production-style Retrieval-Augmented Generation (RAG) application featuring **Hybrid Search**, **Corrective RAG (CRAG)**, **Multi-Query Retrieval**, **Web Search Fallback**, **Cross-Encoder Re-Ranking**, and **Conversation Memory**.
 
 <p align="center">
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-success?style=for-the-badge)](YOUR_STREAMLIT_LINK)
+[![Live Demo](https://img.shields.io/badge/Live-Demo-success?style=for-the-badge)](https://demon-crag.streamlit.app/)
 [![Python](https://img.shields.io/badge/Python-3.10+-blue?style=for-the-badge)](https://www.python.org/)
 [![LangChain](https://img.shields.io/badge/LangChain-LCEL-green?style=for-the-badge)](https://www.langchain.com/)
 [![Qdrant](https://img.shields.io/badge/Qdrant-Hybrid_Search-red?style=for-the-badge)](https://qdrant.tech/)
@@ -15,27 +15,27 @@
 
 ---
 
-## 🌐 Live Demo
+## Live Demo
 
-**👉 https://demon-crag.streamlit.app/**
+**https://demon-crag.streamlit.app/**
 
-> 🔑 **Bring Your Own Key (BYOK):** Anyone can test the live demo immediately by pasting their free Groq API key in the app sidebar. No setup or subscription required!
+> **Bring Your Own Key (BYOK):** Paste your free Groq API key (and optional Cohere/Tavily keys) in the app sidebar to use the live demo. No API keys are stored or pre-configured on the server.
 
 Upload a PDF, ask questions, and watch the retrieval pipeline automatically decide whether to answer from your documents or perform a live web search.
 
 ---
 
-## ✨ Features
+## Features
 
-- 🔑 Bring Your Own Key (BYOK) architecture with in-browser session isolation
-- 📄 Upload and chat with PDF documents
-- 🔍 Hybrid Retrieval (Dense + Sparse/BM25)
-- 🔄 Multi-Query Expansion for improved recall
-- 🧠 Corrective RAG (CRAG) document grading
-- 🌐 Tavily Web Search fallback when local context is insufficient
-- 🎯 Cohere Cross-Encoder Re-ranking
-- 💬 Conversation memory with automatic history trimming
-- ⚡ Streamlit chat interface with source attribution
+- Bring Your Own Key (BYOK) architecture with in-browser session isolation
+- Upload and chat with PDF documents
+- Hybrid Retrieval (Dense + Sparse/BM25)
+- Multi-Query Expansion for improved recall
+- Corrective RAG (CRAG) document grading
+- Tavily Web Search fallback when local context is insufficient
+- Cohere Cross-Encoder Re-ranking
+- Conversation memory with automatic history trimming
+- Streamlit chat interface with source attribution
 
 ---
 
@@ -65,7 +65,7 @@ flowchart TD
     I --> J
 ```
 
-# 🖼 Demo
+# Demo
 
 <p align="center">
 <img src="assets/ss.png" width="900">
@@ -73,7 +73,7 @@ flowchart TD
 
 ---
 
-# ⚙ Tech Stack
+# Tech Stack
 
 | Category | Technology |
 |-----------|------------|
@@ -90,7 +90,7 @@ flowchart TD
 
 ---
 
-# ⚡ Retrieval Pipeline
+# Retrieval Pipeline
 
 ### 1. PDF Processing
 
@@ -147,7 +147,7 @@ Older messages are trimmed automatically to keep prompts within token limits.
 
 ---
 
-# 📊 Configuration
+# Configuration
 
 | Parameter | Value |
 |------------|------|
@@ -162,7 +162,7 @@ Older messages are trimmed automatically to keep prompts within token limits.
 
 ---
 
-# 📁 Project Structure
+# Project Structure
 
 ```text
 corrective_rag_engine/
@@ -170,7 +170,6 @@ corrective_rag_engine/
 ├── app.py
 ├── requirements.txt
 ├── README.md
-├── .env.example
 │
 ├── assets/
 │   └── ss.png
@@ -198,7 +197,7 @@ corrective_rag_engine/
 
 ---
 
-# 🚀 Getting Started
+# Getting Started
 
 ## Clone Repository
 
@@ -234,17 +233,15 @@ pip install -r requirements.txt
 
 ---
 
-## Configure Environment Variables
+## API Keys (BYOK)
 
-Create a `.env` file (Qdrant runs embedded locally on disk, so no Qdrant credentials required).
+No `.env` file or server-side API keys are required or loaded. Enter your keys directly in the Streamlit sidebar:
 
-```env
-GROQ_API_KEY=
+- **Groq API Key** (required) — LLM inference
+- **Cohere API Key** (optional) — cross-encoder re-ranking
+- **Tavily API Key** (optional) — web search fallback
 
-COHERE_API_KEY=
-
-TAVILY_API_KEY=
-```
+Keys remain in your browser session state only and are never saved.
 
 ---
 
@@ -256,7 +253,7 @@ streamlit run app.py
 
 ---
 
-# 🔮 Future Improvements
+# Future Improvements
 
 - LangGraph workflow orchestration
 - GraphRAG integration
@@ -268,7 +265,7 @@ streamlit run app.py
 
 ---
 
-# 📚 References
+# References
 
 - Corrective Retrieval-Augmented Generation (CRAG)
 - LangChain LCEL
@@ -278,6 +275,6 @@ streamlit run app.py
 
 ---
 
-# 📄 License
+# License
 
 Released under the MIT License.
