@@ -13,10 +13,11 @@ async def custom_retriever(
     groq_api_key: str = "",
     cohere_api_key: str = "",
     tavily_api_key: str = "",
+    client=None,
 ) -> list[Document]:
     queries = await multi_query(query, groq_api_key=groq_api_key)
 
-    vs = get_vectorstore()
+    vs = get_vectorstore(client=client)
     tasks = [vs.asimilarity_search(q, k=5) for q in queries]
     results = await asyncio.gather(*tasks)
 

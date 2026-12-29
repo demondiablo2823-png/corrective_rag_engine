@@ -5,13 +5,15 @@ import tempfile
 import uuid
 from chain.final_chain import ask
 from ingestion.ingest import ingest
-from config.vectordb import delete_collection
+from config.vectordb import create_client, delete_collection
 
 st.set_page_config(page_title="Corrective RAG Engine", layout="wide")
 st.title("Corrective RAG Chatbot")
 
 if "session_id" not in st.session_state:
     st.session_state.session_id = str(uuid.uuid4())
+if "qdrant_client" not in st.session_state:
+    st.session_state.qdrant_client = create_client()
 
 # --- SIDEBAR: BRING YOUR OWN KEY (BYOK) ---
 with st.sidebar:
@@ -59,7 +61,7 @@ with st.sidebar:
 
     st.markdown("---")
     st.markdown("### Architecture")
-    st.caption("- Local Hybrid Vector DB (Qdrant)\n- Dense BGE + Sparse BM25\n- Multi-Query Expansion\n- CRAG Relevance Evaluation\n- Cross-Encoder Re-Ranking")
+    st.caption("- In-Memory Hybrid Vector DB (Qdrant)\n- Dense BGE + Sparse BM25\n- Multi-Query Expansion\n- CRAG Relevance Evaluation\n- Cross-Encoder Re-Ranking")
 
 # Main page key banner if missing
 if not groq_api_key:
@@ -79,8 +81,8 @@ if uploaded_file and "ingested" not in st.session_state:
         tmp.write(uploaded_file.read())
         tmp_path = tmp.name
 
-    with st.spinner("Ingesting document and indexing vectors locally..."):
-        asyncio.run(ingest(tmp_path))
+    with st.spinner("Ingesting document and indexing vectors..."):
+        asyncio.run(ingest(tmp_path, client=st.session_state.qdrant_client))
 
     os.unlink(tmp_path)
     st.session_state.ingested = True
@@ -114,6 +116,7 @@ if "ingested" in st.session_state:
                         groq_api_key=groq_api_key,
                         cohere_api_key=cohere_key,
                         tavily_api_key=tavily_key,
+                        client=st.session_state.qdrant_client,
                     )
                 )
             except Exception as e:
@@ -134,7 +137,10 @@ if "ingested" in st.session_state:
 
     st.divider()
     if st.button("End Session & Clear Data"):
-        delete_collection()
+        client = st.session_state.get("qdrant_client")
+        if client is not None:
+            delete_collection(client)
+            client.close()
         st.session_state.clear()
         st.rerun()
 

@@ -13,7 +13,12 @@ from config.history import get_history
 from config.prompt import CONTEXTUALIZE_PROMPT, QA_PROMPT
 from retrieval.context import custom_retriever
 
-def get_final_chain(groq_api_key: str = "", cohere_api_key: str = "", tavily_api_key: str = ""):
+def get_final_chain(
+    groq_api_key: str = "",
+    cohere_api_key: str = "",
+    tavily_api_key: str = "",
+    client=None,
+):
     llm = get_llm(groq_api_key)
 
     async def retrieve(query: str):
@@ -22,6 +27,7 @@ def get_final_chain(groq_api_key: str = "", cohere_api_key: str = "", tavily_api
             groq_api_key=groq_api_key,
             cohere_api_key=cohere_api_key,
             tavily_api_key=tavily_api_key,
+            client=client,
         )
 
     retriever = RunnableLambda(retrieve)
@@ -56,11 +62,13 @@ async def ask(
     groq_api_key: str = "",
     cohere_api_key: str = "",
     tavily_api_key: str = "",
+    client=None,
 ):
     chain = get_final_chain(
         groq_api_key=groq_api_key,
         cohere_api_key=cohere_api_key,
         tavily_api_key=tavily_api_key,
+        client=client,
     )
     response = await chain.ainvoke(
         {"input": question},

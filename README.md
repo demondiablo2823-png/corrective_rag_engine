@@ -79,7 +79,7 @@ flowchart TD
 |-----------|------------|
 | Framework | LangChain (LCEL) |
 | UI | Streamlit |
-| Vector Database | Qdrant (Embedded Local Storage) |
+| Vector Database | Qdrant (In-Memory) |
 | Dense Embeddings | BAAI/bge-small-en-v1.5 |
 | Sparse Retrieval | BM25 |
 | LLM | Groq (Llama-3 / Mixtral) |
